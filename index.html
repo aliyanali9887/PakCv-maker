@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PakCV Maker - Free Resume Builder</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4fa;
+  color: #17243a;
+}
+
+header {
+  background: #123b70;
+  color: white;
+  padding: 22px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 27px;
+}
+
+header p {
+  margin-top: 7px;
+  color: #d9e9ff;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #0000000d;
+}
+
+h2 {
+  color: #123b70;
+  margin-bottom: 16px;
+  font-size: 21px;
+}
+
+h3 {
+  margin: 18px 0 10px;
+  color: #174d83;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+button {
+  border: none;
+  padding: 12px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.download {
+  background: #087d4b;
+  color: white;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.secondary {
+  background: #e5efff;
+  color: #123b70;
+}
+
+.designs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.designs button {
+  background: #e5efff;
+  color: #123b70;
+}
+
+.designs button.active {
+  background: #123b70;
+  color: white;
+}
+
+#resume {
+  background: white;
+  min-height: 650px;
+  padding: 25px;
+  color: #222;
+  overflow-wrap: anywhere;
+}
+
+#resume h1 {
+  font-size: 27px;
+  color: #123b70;
+}
+
+#resume h3 {
+  border-bottom: 2px solid #123b70;
+  padding-bottom: 5px;
+  margin-top: 22px;
+  color: #123b70;
+}
+
+#resume p {
+  margin: 7px 0;
+  line-height: 1.5;
+}
+
+#resume ul {
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+.photo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  float: right;
+  display: none;
+}
+
+.contact {
+  color: #555;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #667085;
+}
+
+.template2 {
+  border-top: 10px solid #16836a;
+}
+
+.template2 h1, .template2 h3 {
+  color: #16836a !important;
+  border-color: #16836a !important;
+}
+
+.template3 {
+  border-left: 9px solid #7544a5;
+}
+
+.template3 h1, .template3 h3 {
+  color: #7544a5 !important;
+  border-color: #7544a5 !important;
+}
+
+@media(max-width:750px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  #resume {
+    min-height: 500px;
+    padding: 20px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: white;
+  }
+
+  header, footer, .form-panel, .preview-heading,
+  .download {
+    display: none !important;
+  }
+
+  .container {
+    display: block;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+
+  .panel {
+    padding: 0;
+    box-shadow: none;
+    border: none;
+  }
+
+  #resume {
+    min-height: auto;
+    padding: 0;
+    border-radius: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>PakCV Maker</h1>
+  <p>Create Your Professional CV For Free</p>
+</header>
+
+<div class="container">
+
+  <section class="panel form-panel">
+    <h2>Build Your CV</h2>
+
+    <h3>Personal Information</h3>
+
+    <label>Full Name</label>
+    <input id="name" placeholder="Your full name">
+
+    <label>Job Title</label>
+    <input id="job" placeholder="e.g. Web Developer">
+
+    <label>Email</label>
+    <input id="email" type="email" placeholder="your@email.com">
+
+    <label>Phone</label>
+    <input id="phone" placeholder="+92 300 1234567">
+
+    <label>City / Address</label>
+    <input id="address" placeholder="Karachi, Pakistan">
+
+    <label>Profile Photo (Optional)</label>
+    <input id="photoInput" type="file" accept="image/*">
+
+    <label>Professional Summary</label>
+    <textarea id="summary" placeholder="Write a short introduction about yourself"></textarea>
+
+    <h3>Education</h3>
+
+    <label>Qualification</label>
+    <input id="education" placeholder="e.g. Intermediate / BS Computer Science">
+
+    <label>Institute</label>
+    <input id="institute" placeholder="School or University name">
+
+    <label>Education Year</label>
+    <input id="year" placeholder="2022 - 2025">
+
+    <h3>Work Experience</h3>
+
+    <label>Job / Position</label>
+    <input id="experience" placeholder="e.g. Junior Web Developer">
+
+    <label>Company</label>
+    <input id="company" placeholder="Company name">
+
+    <label>Experience Details</label>
+    <textarea id="expDetails" placeholder="Describe your work experience"></textarea>
+
+    <h3>Skills</h3>
+    <textarea id="skills" placeholder="HTML, CSS, JavaScript, Communication"></textarea>
+
+    <h3>Languages</h3>
+    <input id="languages" placeholder="English, Urdu">
+
+    <h3>Choose Your CV Design</h3>
+
+    <div class="designs">
+      <button class="active" data-template="1" onclick="setTemplate(1)">Classic</button>
+      <button data-template="2" onclick="setTemplate(2)">Modern</button>
+      <button data-template="3" onclick="setTemplate(3)">Elegant</button>
+    </div>
+
+    <button class="download" onclick="window.print()">
+      Download CV as PDF
+    </button>
+
+    <p style="font-size:12px;color:#777;margin-top:10px">
+      Tip: Select "Save as PDF" in the print window.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2 class="preview-heading">Live CV Preview</h2>
+
+    <div id="resume">
+      <img id="cvPhoto" class="photo">
+
+      <h1 id="rName">Your Name</h1>
+      <p id="rJob">Your Professional Title</p>
+
+      <p class="contact" id="rContact">
+        Email | Phone | Address
+      </p>
+
+      <h3>PROFILE</h3>
+      <p id="rSummary">Your professional summary will appear here.</p>
+
+      <h3>EDUCATION</h3>
+      <p id="rEducation">Your qualification</p>
+      <p id="rInstitute"></p>
+      <p id="rYear"></p>
+
+      <h3>WORK EXPERIENCE</h3>
+      <p id="rExperience">Your work experience</p>
+      <p id="rCompany"></p>
+      <p id="rExpDetails"></p>
+
+      <h3>SKILLS</h3>
+      <ul id="rSkills">
+        <li>Your skills will appear here.</li>
+      </ul>
+
+      <h3>LANGUAGES</h3>
+      <p id="rLanguages">Your languages</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 PakCV Maker | Free Resume Builder</p>
+</footer>
+
+<script>
+const fields = [
+  "name", "job", "email", "phone", "address",
+  "summary", "education", "institute", "year",
+  "experience", "company", "expDetails",
+  "skills", "languages"
+];
+
+function get(id) {
+  return document.getElementById(id);
+}
+
+function text(id, value, fallback) {
+  get(id).textContent = value.trim() || fallback;
+}
+
+function updateCV() {
+  text("rName", get("name").value, "Your Name");
+  text("rJob", get("job").value, "Your Professional Title");
+
+  const contact = [
+    get("email").value,
+    get("phone").value,
+    get("address").value
+  ].filter(v => v.trim());
+
+  text("rContact", contact.join(" | "), "Email | Phone | Address");
+
+  text("rSummary", get("summary").value, "Your professional summary will appear here.");
+  text("rEducation", get("education").value, "Your qualification");
+  text("rInstitute", get("institute").value, "");
+  text("rYear", get("year").value, "");
+  text("rExperience", get("experience").value, "Your work experience");
+  text("rCompany", get("company").value, "");
+  text("rExpDetails", get("expDetails").value, "");
+
+  const skills = get("skills").value
+    .split(",")
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  get("rSkills").innerHTML = "";
+
+  if (skills.length) {
+    skills.forEach(skill => {
+      const li = document.createElement("li");
+      li.textContent = skill;
+      get("rSkills").appendChild(li);
+    });
+  } else {
+    const li = document.createElement("li");
+    li.textContent = "Your skills will appear here.";
+    get("rSkills").appendChild(li);
+  }
+
+  text("rLanguages", get("languages").value, "Your languages");
+}
+
+fields.forEach(id => {
+  get(id).addEventListener("input", updateCV);
+});
+
+get("photoInput").addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Please choose an image smaller than 5 MB.");
+    this.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    get("cvPhoto").src = e.target.result;
+    get("cvPhoto").style.display = "block";
+  };
+
+  reader.readAsDataURL(file);
+});
+
+function setTemplate(number) {
+  const resume = get("resume");
+
+  resume.classList.remove("template2", "template3");
+
+  if (number === 2) {
+    resume.classList.add("template2");
+  }
+
+  if (number === 3) {
+    resume.classList.add("template3");
+  }
+
+  document.querySelectorAll(".designs button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      Number(button.dataset.template) === number
+    );
+  });
+}
+
+updateCV();
+</script>
+
+</body>
+</html>
